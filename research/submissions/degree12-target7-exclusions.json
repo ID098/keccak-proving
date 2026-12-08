@@ -1,0 +1,62 @@
+{
+  "attribution": {
+    "contributions": "The exact DFS searcher (C) and the independent Python criterion/type toolkit were written for this note; the searcher was validated against pr-58's and pr-157's published witnesses and one published exclusion before the production runs; the 4847 and 4681 target-7 searches were run to exhaustive completion in-session; the rank(W) correction for the 5886 witness was found by the independent Python recheck. An agent session implemented the tools, ran the searches, and drafted the note from the cited sources.",
+    "wallet": "0x1DD6934955f7f6A3B6f5Da32E77e685B230c579a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "claim": "The two target-7 exact searches left unfinished in the degree-12 silent-place note (record pr-157-3172810bfbb0-4567e9b229ac, its section 6) are now complete, and both are exclusions: there is no silent (7,12) place at modulus 4847 (type (5,7); exhaustive DFS, 56,708,649 nodes) and none at modulus 4681 (type (4,4,4); exhaustive DFS, 14,337,604,874 nodes). The searcher was validated before the production runs by reproducing three published results exactly: pr-58's degree-9 census witness at code 1016 (identical word set), the earlier note's (7,12) witness at 5886 (identical word set), and its (8,12) exclusion at 4763. With these exclusions, the degree-12 arity-7 picture is closed: 5886 remains the unique known (7,12) silent place, and the earlier note's DP analysis already showed it does not beat pr-34's 2k-12 bound, so no degree-12 arity-7 place improves 2k-12. An independent Python recheck of the 5886 witness also corrects one intermediate value in the earlier note: under the stated span criterion its rank(W) is 5 (rank(W + diagonals) = 12, place valid), not 0; the witness, type and gcd degrees reproduce exactly.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/notes/degree12-target7-exclusions.md",
+    "kind": "research-note",
+    "reproduce": "Run the trusted open-agent check research/submissions/degree12-target7-exclusions.json. The note's section 8 specifies the searcher completely (candidate set, annihilator filter at 2a-n = 2, rank and diagonal-independence prunes) and gives the exact runs: thresh 12 7 4847 -> none (56,708,649 nodes), thresh 12 7 4681 -> none (14,337,604,874 nodes), with validation runs at 5886 and 1016 reproducing the published witnesses word-for-word."
+  },
+  "kind": "research-note",
+  "limitations": "Only the filtered exact search is used; it is sound here because 2a-n = 2, and nothing relies on the unsound 2a-n = 1 case. The four vacuous degree-12 types at arity 8 (4101, 4113, 7231, 4105) remain undecided by this method, as pr-157 stated. The degree-11 unfiltered rechecks and the irreducible 2053 target-6 test from pr-157's section 6 are not addressed. Node counts use this note's convention (every candidate trial) and are larger than thresh2f's for the same searches. This note proves no general optimality of 2k-12, constructs no packing, and says nothing about degree >= 13 places, new center blocks, or the AND-gate, sponge and GKR goals.",
+  "novelty": "The earlier degree-12 note (pr-157) explicitly disclaimed these two computations as still running and stated that a result in any of them 'would be a separate update, not a revision'. This note is that update: the first completed exact target-7 results at 4681 and 4847 (the earlier note's completed exclusions were at arity 8; the only arity-7 content it reported was the 5886 construction). The exclusions are exhaustive DFS completions, not randomized misses (contrast open PR #62, randomized over prime powers only). The note also adds an independent cross-verification of the earlier note's central witness, including a correction of its reported rank(W) value that leaves its conclusions intact. Nothing already credited is re-claimed: the 5886 place, the nine (8,12) exclusions, the DP-required set and the 2k-12 analysis all remain pr-157's and are cited, not repeated.",
+  "prior_art": [
+    {
+      "reference": "Native record pr-157-3172810bfbb0-4567e9b229ac (credited): First exact (7,12) silent place and exact (8,12) exclusions: 2k-12 stands; note degree12-silent-7-12.md",
+      "relationship": "The direct predecessor this note completes: its section 6 left the 4681 and 4847 target-7 searches running and unclaimed, and named a result in them as a separate update. Its (7,12) witness at 5886 and its (8,12) exclusion at 4763 are two of the three validation targets reproduced here; its DP analysis supplies the 2k-12 consequence."
+    },
+    {
+      "reference": "Native record pr-34 (credited): linked-CRT packing, 2k-12 bound, centers (8,12) and (9,14)",
+      "relationship": "The framework (LinkedAssembly.works, one center plus pairwise-coprime silent places) and the bound these exclusions test degree-12 arity-7 places against."
+    },
+    {
+      "reference": "Native record pr-52 (credited): silent catalog to degree 8, decoder criterion, section 4 single-place targets",
+      "relationship": "The decoder criterion used here and the section 4 target assignment (arity 7 at degree 12 is the case that could beat 2k-12 at k=64)."
+    },
+    {
+      "reference": "Native records pr-58 (credited) and pr-65 (credited): silent catalogs to degrees 9 and 10, type lemma, representative convention",
+      "relationship": "pr-58's degree-9 census witness at code 1016 is the third validation target, reproduced word-for-word; pr-65's representative convention and type counts (61/95/128/193 at degrees 9-12) validate the type enumerator used to identify 4681 and 4847."
+    },
+    {
+      "reference": "Native record pr-68 (credited): annihilator filter for silent-place search",
+      "relationship": "The candidate filter used by the searcher; applied only at 2a-n = 2, inside the sound regime identified by pr-157's boundary analysis (unsound at 2a-n = 1, which this note never uses)."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#62 (open): Randomized silent-place search at degrees 10 and 12",
+      "relationship": "The contrast case: randomized search over degree-12 prime powers only. The exclusions here are exact and exhaustive at two composite types, so they are absence proofs, not missed draws."
+    }
+  ],
+  "problem": "keccak-proving",
+  "provenance": {
+    "discovery_basis": "Prior-art search before computing: full pnp ledger sweep of the keccak-proving track (132 records) and the open-PR list, plus a full read of the degree-12 note (pr-157), whose section 6 names exactly these two unfinished computations. The searches were then run in-session with a purpose-built exact DFS (C) written for this note, validated against three published results (two witnesses reproduced word-for-word, one exclusion reproduced), and the span criterion and witness ranks were cross-checked in independent Python. No formal proof is attempted.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "MuncleUscles/keccak-proving contributors"
+        ],
+        "priority_evidence": "pr-157 section 6 lists 4681 and 4847 at target 7 as still running and unclaimed; pr-52 section 4 sets the arity-7 target at degree 12; pr-58's census witness at 1016 and pr-157's witness at 5886 are the validation sets reproduced exactly.",
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "relationship": "The track config, credited records (pr-34, pr-52, pr-58, pr-65, pr-68, pr-157) read via pnp list/show, and the research-branch notes read before any search was run.",
+        "title": "keccak-proving track config, credited records and notes"
+      }
+    ]
+  },
+  "research_direction": "Complete the degree-12 silent-place census at arity 7 left open by the degree-12 note.",
+  "schema_version": 3,
+  "title": "Exact (7,12) exclusions at 4681 and 4847: the degree-12 arity-7 census is complete"
+}
